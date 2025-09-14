@@ -1,0 +1,147 @@
+body {
+  background-color: #122C34;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  margin: 0;
+  padding: 0 2rem;
+  font-family: 'Times New Roman', Times, serif;
+  overflow: hidden;
+  position: relative;
+}
+
+.book-container {
+  perspective: 1500px;
+  margin-bottom: 2rem;
+  width: 60%;
+}
+
+.book {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform: rotateY(0deg);
+  transition: transform 0.5s;
+}
+
+.page {
+  position: absolute;
+  width: 50%;
+  height: 100%;
+  background-color: #e9e6c4;
+  padding: 1rem;
+  box-sizing: border-box;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  border-radius: 5px 5px 5px 5px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  transition: transform 1s;
+  left: 0;
+  top: 0;
+}
+
+.page-content {
+  transform: rotateY(0deg);
+  backface-visibility: visible;
+  width: 100%;
+  height: 100%;
+  padding: 5px;
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+.page p {
+  margin: 0.3rem 0;
+  font-size: 0.5rem;
+  color: #333;
+  line-height: 1.4;
+}
+
+.cover {
+  position: absolute;
+  width: 9.25rem;
+  height: 12.5rem;
+  background-color: #224870;
+  border-radius: 5px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+  display: flex;
+   align-items: center;
+  justify-content: center;
+  color: white;
+  position: relative;
+    backface-visibility: hidden;
+}
+
+.cover-img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 4px 0 0 4px;
+}
+
+.back-img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 4px 0 0 4px;
+}
+
+.front-cover {
+  transform: rotateY(0deg);
+  z-index: 10;
+}
+
+.back-cover {
+  transform: rotateY(180deg);
+  left: 9rem;
+  z-index: 0;
+}
+
+.controls {
+  position: fixed;
+  bottom: 20px;
+  left: 0;
+  right: 0;
+  text-align: center;
+}
+
+button {
+  padding: 8px 16px;
+  margin: 0 10px;
+  background-color: #4ea5d9;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+button:hover {
+  background-color: #2a70a3;
+}
+
+button:disabled {
+  background-color: #999;
+  cursor: not-allowed;
+}
+
+.page-title {
+  font-weight: bold;
+  font-size: 0.7rem;
+  margin-bottom: 0.5rem;
+  color: #224870;
+  text-align: center;
+}
