@@ -5,70 +5,105 @@ document.addEventListener('DOMContentLoaded', function() {
   const backCover = document.querySelector('.back-cover');
   const nextBtn = document.getElementById('nextBtn');
   const prevBtn = document.getElementById('prevBtn');
+  const startBtn = document.getElementById('startBtn');
+  
   let currentPageIndex = 0;
-  const totalPages = pages.length;
+  const totalElements = pages.length + 2; // páginas + portada + contraportada
+
+  // Agregar transiciones suaves
+  [frontCover, ...pages, backCover].forEach(element => {
+    element.style.transition = 'transform 0.6s ease-in-out, z-index 0.6s';
+  });
   
   // Inicializar estado
-  updateButtons();
-  positionElements();
+  resetBook();
   
-  function positionElements() {
-    frontCover.style.transform="rotateY(0deg)";
-    frontCover.style.zIndex=totalPages + 3;
-    frontCover.style.left = '0';
+  function resetBook() {
+    // Configurar portada
+    frontCover.style.transform = 'rotateY(0deg)';
+    frontCover.style.zIndex = totalElements;
+    frontCover.style.visibility = 'visible';
     
+    // Configurar páginas
     pages.forEach((page, index) => {
-      page.style.transform = 'rotateY(0deg)'; // Páginas visibles inicialmente
-      page.style.zIndex = totalPages - index;
-      page.style.left = '9rem';
+      page.style.transform = 'rotateY(0deg)';
+      page.style.zIndex = totalElements - (index + 1);
+      page.style.visibility = 'visible';
     });
-
-    backCover.style.transform = 'rotateY(180deg)';
-    backCover.style.zIndex = currentPageIndex + 2;
-    backCover.style.left = '9rem';
+    
+    // Configurar contraportada - inicialmente oculta
+    backCover.style.transform = 'rotateY(0deg)';
+    backCover.style.zIndex = 0;
+    backCover.style.visibility = 'hidden';
+    
+    currentPageIndex = 0;
+    updateButtons();
   }
   
   nextBtn.addEventListener('click', () => {
-    if (currentPageIndex <= totalPages) {
+    if (currentPageIndex < totalElements - 1) {
       if (currentPageIndex === 0) {
-        // Primera página - girar portada
+        // Girar portada
         frontCover.style.transform = 'rotateY(-180deg)';
-        frontCover.style.zIndex = 1;
-      } else if (currentPageIndex < totalPages) {
-        const currentPage = pages[currentPageIndex - 1];
-        currentPage.style.transform = 'rotateY(-180deg)';
-        currentPage.style.zIndex = totalPages - currentPageIndex;
-      } else if (currentPageIndex=== pages.length){
-        pages[currentPage + 1].style.transform = 'rotateY(-180deg)';
-        pages[currentPage + 1].style.zIndex = 1;
+        frontCover.style.zIndex = 0;
+      } else if (currentPageIndex < pages.length) {
+        // Girar página actual
+        const pageToTurn = pages[currentPageIndex - 1];
+        pageToTurn.style.transform = 'rotateY(-180deg)';
+        pageToTurn.style.zIndex = currentPageIndex;
+      } else if (currentPageIndex === pages.length) {
+        // Última página, mostrar contraportada
+        const lastPage = pages[pages.length - 1];
+        lastPage.style.transform = 'rotateY(-180deg)';
+        lastPage.style.zIndex = currentPageIndex;
+        // Hacer visible la contraportada
+        backCover.style.visibility = 'visible';
+        backCover.style.transform = 'rotateY(0deg)';
+        backCover.style.zIndex = totalElements;
       }
       currentPageIndex++;
       updateButtons();
     }
   });
+  
   prevBtn.addEventListener('click', () => {
     if (currentPageIndex > 0) {
       currentPageIndex--;
-      
       if (currentPageIndex === 0) {
-        // Restaurar portada frontal
+        // Volver a la portada
         frontCover.style.transform = 'rotateY(0deg)';
-        frontCover.style.zIndex = totalPages + 1;
-      } else if (currentPageIndex=== pages.length+1){
-        // Restaurar página anterior
-        pages[currentPage - 1].style.transform = 'rotateY(-180deg)';
-        pages[currentPage - 1].style.zIndex = 1;
+        frontCover.style.zIndex = totalElements;
+        backCover.style.visibility = 'hidden';
+      } else if (currentPageIndex < pages.length) {
+        // Volver página anterior
+        const pageToReturn = pages[currentPageIndex - 1];
+        pageToReturn.style.transform = 'rotateY(0deg)';
+        pageToReturn.style.zIndex = totalElements - currentPageIndex;
+        // Ocultar contraportada si no estamos en la última página
+        if (currentPageIndex < pages.length - 1) {
+          backCover.style.visibility = 'hidden';
+        }
+      } else if (currentPageIndex === pages.length) {
+        // Volver desde la contraportada
+        const lastPage = pages[pages.length - 1];
+        lastPage.style.transform = 'rotateY(0deg)';
+        lastPage.style.zIndex = totalElements - pages.length;
+        backCover.style.transform = 'rotateY(0deg)';
+        backCover.style.zIndex = 0;
       }
-      
       updateButtons();
     }
   });
   
+  startBtn.addEventListener('click', resetBook);
+  
   function updateButtons() {
     prevBtn.disabled = currentPageIndex === 0;
-    nextBtn.disabled = currentPageIndex === totalPages + 1;
+    nextBtn.disabled = currentPageIndex === totalElements - 1;
+    startBtn.disabled = currentPageIndex === 0;
     
+    // Mostrar/ocultar botones según la posición
     prevBtn.style.display = currentPageIndex === 0 ? 'none' : 'inline-block';
-    nextBtn.style.display = currentPageIndex === totalPages +1 ? 'none' : 'inline-block';
+    nextBtn.style.display = currentPageIndex === totalElements - 1 ? 'none' : 'inline-block';
   }
 });

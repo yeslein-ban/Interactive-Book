@@ -4,6 +4,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+</html>
   <title>Libro Interactivo</title>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -15,7 +17,11 @@
         <img src="portada.png" alt="Portada" class="cover-img">
       </div>
 
-      <div class="page" style="z-index: 9;">
+      <div class="cover back-cover">
+        <img src="contraportada.png" alt="Contraportada" class="back-img">
+      </div>
+
+      <div class="page" id="problempage" style="z-index: 9;">
         <div class="page-content">
           <div class="page-title">Prólogo</div>
           <p>Esta es mi primera vez, haciendo un proyecto con JavaScript y no sabes lo mucho que para mí significa, que
@@ -75,15 +81,12 @@
             colocar en palabras, comenzar nuestra historia es suficiente.</p>
         </div>
       </div>
-
-      <div class="cover back-cover">
-        <img src="contraportada.png" alt="Contraportada" class="back-img">
-      </div>
     </div>
   </div>
 
   <div class="controls">
     <button id="prevBtn">Página anterior</button>
+    <button id="startBtn">Volver al inicio</button>
     <button id="nextBtn">Siguiente página</button>
   </div>
 

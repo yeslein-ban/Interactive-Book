@@ -13,15 +13,18 @@ body {
 }
 
 .book-container {
-  perspective: 1500px;
+  /*perspective: 2500px;*/
   margin-bottom: 2rem;
-  width: 60%;
+  margin-left: 2rem;
+  width: 70%;
+  height: 70%;
+  justify-items: center;
 }
 
 .book {
   position: relative;
-  width: 100%;
-  height: 100%;
+  width: 80%;
+  height: 90%;
   transform-style: preserve-3d;
   transform: rotateY(0deg);
   transition: transform 0.5s;
@@ -29,8 +32,8 @@ body {
 
 .page {
   position: absolute;
-  width: 50%;
-  height: 100%;
+  width: 45%;
+  height: 95%;
   background-color: #e9e6c4;
   padding: 1rem;
   box-sizing: border-box;
@@ -45,11 +48,12 @@ body {
   transition: transform 1s;
   left: 0;
   top: 0;
+  margin-left: 20px;
 }
 
 .page-content {
   transform: rotateY(0deg);
-  backface-visibility: visible;
+  backface-visibility: hidden;
   width: 100%;
   height: 100%;
   padding: 5px;
@@ -57,17 +61,21 @@ body {
   overflow-y: auto;
 }
 
+.page-title{
+  font-size: 20px;
+}
+
 .page p {
   margin: 0.3rem 0;
-  font-size: 0.5rem;
+  font-size: 20px;
   color: #333;
   line-height: 1.4;
 }
 
 .cover {
-  position: absolute;
-  width: 9.25rem;
-  height: 12.5rem;
+  position:relative;
+  width: 40%;
+  height: 95%;
   background-color: #224870;
   border-radius: 5px;
   box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
@@ -102,11 +110,13 @@ body {
 .front-cover {
   transform: rotateY(0deg);
   z-index: 10;
+  right: 9rem;
 }
 
 .back-cover {
-  transform: rotateY(180deg);
-  left: 9rem;
+  transform: rotateY(0deg);
+  position: absolute;
+  top: 0;
   z-index: 0;
 }
 
